@@ -1,8 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // Cloudflare Workers Builds（リポジトリをつないで push で公開）を使うときは、この名前に公開される（開発用）。
-  // 公開リポジトリは GitHub Actions で `wrangler deploy --name voice-order`（本番）に公開する（.github/workflows/deploy.yml）。
-  "name": "voice-order-dev",
+  // 本番は Cloudflare Workers Builds（このリポジトリをつないで、main への push で公開）。Worker 名はこの name と同じにする。
+  // GitHub Actions で公開することもできる（.github/workflows/deploy.yml。リポジトリ変数 DEPLOY_PRODUCTION=true のときだけ）。
+  "name": "voice-order",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   "assets": {

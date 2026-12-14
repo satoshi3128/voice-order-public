@@ -5,8 +5,8 @@
 
 | しかた | Worker 名 | 向いている用途 |
 |---|---|---|
-| GitHub Actions（`.github/workflows/deploy.yml`） | `voice-order` | 本番（記事のデモ） |
-| Cloudflare Workers Builds（リポジトリをつないで push で公開） | `voice-order-dev`（`wrangler.jsonc` の `name`） | 開発中の確認 |
+| Cloudflare Workers Builds（リポジトリをつないで push で公開） | `voice-order`（`wrangler.jsonc` の `name`） | 本番（記事のデモ）。今はこちらで公開している |
+| GitHub Actions（`.github/workflows/deploy.yml`） | `voice-order` | Cloudflare の API トークンで公開したいとき |
 
 ## GitHub Actions（本番）
 1. リポジトリの Settings → Secrets and variables → Actions：
@@ -18,10 +18,11 @@
 
 `DEPLOY_PRODUCTION` を設定していないリポジトリ（フォークなど）では、Actions はテストだけを行う。
 
-## Cloudflare Workers Builds（開発用）
-1. Cloudflare のダッシュボード → Workers & Pages → 作成 → 「リポジトリをインポート」。
+## Cloudflare Workers Builds（本番）
+1. Cloudflare のダッシュボード → Workers & Pages → アプリケーションを作成する → Git リポジトリから → GitHub で続行。
 2. GitHub と連携し、このリポジトリを選ぶ。
-3. 設定：Worker 名 `voice-order-dev`（`wrangler.jsonc` の `name` と同じにする。違うとビルドが失敗する）、ビルドコマンド `npm run build`、デプロイコマンド `npx wrangler deploy --env=""`、ブランチ `main`。
+3. 設定：Worker 名 `voice-order`（`wrangler.jsonc` の `name` と同じにする。違うとビルドが失敗する）、ビルドコマンド `npm run build`、デプロイコマンド `npx wrangler deploy --env=""`、ブランチ `main`。
+4. フォークして自分で動かすときは、`wrangler.jsonc` の `name` と Worker 名をそろえて変える。
 
 ## キーをどう渡すか（モード）
 - モードは `wrangler.jsonc` の `vars.APP_MODE`：
