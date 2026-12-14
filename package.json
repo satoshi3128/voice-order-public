@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "居酒屋QRオーダー向け 音声注文の解釈ロジックと検証スクリプト（AmiVoice コンテスト用）",
+  "description": "居酒屋の QR オーダーを声で（AmiVoice API・Cloudflare Workers）",
+  "license": "MIT",
   "scripts": {
     "test": "node --test \"test/*.test.ts\"",
     "typecheck": "tsc --noEmit",
