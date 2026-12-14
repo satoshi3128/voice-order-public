@@ -510,7 +510,7 @@ function renderStep(line = ""): void {
     renderQty();
   } else if (isStep) {
     $("question").textContent = line || "ご注文の商品名をどうぞ";
-    hint = "商品名だけを言ってください。通称や「やきとり」などの種類でも探せます。例をタップしても試せます。";
+    hint = "商品名だけを言ってください。「やきとり」など種類でも探せます。";
     examples = EXAMPLES.item;
   } else {
     $("question").textContent = line || "ご注文をまとめてどうぞ";
@@ -550,7 +550,7 @@ function renderQty(): void {
   const over = !!guests && qty > guests;
   $("qty-warn").hidden = !over;
   $("qty-note").hidden = over;
-  if (over) $("qty-warn").textContent = `⚠ ${guests}名様より多い数（${qty}つ）です。よろしければこのままどうぞ。`;
+  if (over) $("qty-warn").textContent = `⚠ ${guests}名様より多い数です`;
 }
 function setQty(q: number): void {
   qty = Math.min(Math.max(Math.round(q), 1), MAX_PER_ADD);
@@ -583,7 +583,7 @@ function goQty(item: MenuItem, q: number): void {
   setQty(q || 1);
   renderStep(
     q > MAX_PER_ADD
-      ? `${item.name}ですね。1回に ${MAX_PER_ADD} つまでなので、${MAX_PER_ADD} にしました。残りは分けてご注文ください。`
+      ? `${item.name}は1回に ${MAX_PER_ADD} つまでです。残りは分けてどうぞ。`
       : q > 1
         ? `${item.name}を ${q} ですね。よろしければ赤いボタンを。`
         : "",
@@ -681,7 +681,7 @@ function showBatchConfirm(heard: string, r: ParseResult): void {
   // まとめて言う方式でも 1品あたり 5 つまで（1品ずつの方式と同じ決まり）
   if (pending.lines.some((l) => l.qty > MAX_PER_ADD)) {
     pending = { ...pending, lines: pending.lines.map((l) => ({ ...l, qty: Math.min(l.qty, MAX_PER_ADD) })) };
-    toast(`1回に ${MAX_PER_ADD} つまでなので、${MAX_PER_ADD} にしました。残りは分けてご注文ください。`);
+    toast(`1回に ${MAX_PER_ADD} つまでです。残りは分けてどうぞ。`);
   }
   renderPending();
   $("confirm").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -730,7 +730,7 @@ function renderPending(): void {
   else if (unresolved) note.textContent = `候補から選んでください（残り${unresolved}件）。`;
   else note.textContent = "";
   const unsaid = pending.lines.filter((l) => !l.qtySaid).length;
-  if (unsaid) note.textContent += `${note.textContent ? " " : ""}数が聞き取れなかった商品は 1 にしています。違えば数を押してください。`;
+  if (unsaid) note.textContent += `${note.textContent ? " " : ""}数を言わなかった商品は 1 です。違えば押してください。`;
   // 商品にしなかった断片を見せる（数量の付け間違いに気づけるように）
   const FILLER = /^(それから|それと|あとは?|と|を|で|お?願いします|おねがいします|ください|下さい)+$/;
   const skipped = pending.rejected.map((s) => s.replace(/[_、。\s]/g, "")).filter((s) => s.length >= 2 && !FILLER.test(s));
@@ -1005,7 +1005,7 @@ async function callStaff(kind: "call" | "check"): Promise<void> {
   // もう一度［呼ぶ］を押せば、用件なしで呼べる
   if (kind === "call" && noteFailed && !($("call-note") as HTMLInputElement).value.trim()) {
     noteFailed = false;
-    $("call-status").textContent = "ご用件が聞き取れていません。もう一度 🎤 で話すか、このまま［呼ぶ］を押すと用件なしでお呼びします。";
+    $("call-status").textContent = "用件が聞き取れませんでした。もう一度 🎤 か、このまま［呼ぶ］。";
     return;
   }
   const note = kind === "call" ? ($("call-note") as HTMLInputElement).value.trim() : "";
@@ -1098,7 +1098,7 @@ async function recognizeAndShow(audio: Blob): Promise<void> {
     if (target === "note") {
       // 送る前にお客さんが確かめて直せるよう、欄に入れるだけ（すぐには送らない）
       ($("call-note") as HTMLInputElement).value = [...shown.replace(/[。_]+$/g, "")].slice(0, 60).join("");
-      setStatus("この内容でよければ［呼ぶ］を押してください。違えば直すか、もう一度 🎤。");
+      setStatus("よければ［呼ぶ］。違えば直すか、もう一度 🎤。");
       return;
     }
     handleUtterance(shown, heard.written, heard.spoken);

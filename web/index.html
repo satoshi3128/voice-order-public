@@ -24,7 +24,6 @@
       <p id="guests-seat" class="guests-seat"></p>
       <h2 id="guests-q" class="question" tabindex="-1">何名様ですか？</h2>
       <div id="guests-grid" class="guests-grid"></div>
-      <p class="note">人数に合わせて、多すぎるご注文になっていないかを確かめます。</p>
       <p id="guests-error" class="join-error" role="alert" hidden></p>
     </div>
   </section>
@@ -35,7 +34,7 @@
       <p class="welcome">いらっしゃいませ</p>
       <p id="join-seat" class="guests-seat"></p>
       <h2 id="join-q" class="question" tabindex="-1">番号を入れてください</h2>
-      <p class="big-text">このお席は、ほかのスマホで注文が始まっています。<br>最初に読んだスマホで、上の<b>席の名前</b>を押すと 4けたの番号が出ます。</p>
+      <p class="big-text">このお席は、ほかのスマホで使用中です。<br>そのスマホの上の<b>席の名前</b>を押すと、4けたの番号が出ます。</p>
       <form id="join-form" class="join-form">
         <input id="join-code" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="4けたの番号" placeholder="0000">
         <button type="submit" class="primary">参加する</button>
@@ -75,7 +74,7 @@
   <main id="stage" hidden>
     <!-- キー未設定の案内 -->
     <div id="setup-banner" class="banner" hidden>
-      <p>声で注文するには AmiVoice の APIキーが必要です。キーなしでも、例・文字・メニューで試せます。</p>
+      <p>声で頼むには APIキーが要ります。例・文字・メニューは、そのまま使えます。</p>
       <button id="banner-settings" type="button" class="chip-btn">設定</button>
       <button id="banner-close" type="button" class="banner-x" aria-label="閉じる">✕</button>
     </div>
