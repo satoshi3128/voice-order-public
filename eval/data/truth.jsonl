@@ -1,0 +1,150 @@
+{"id": "u001", "kind": "order", "split": "dev", "text": "梅酒ロックを二杯お願いします", "expected": [{"itemId": "d09", "qty": 2}]}
+{"id": "u002", "kind": "order", "split": "test", "text": "生ビール大", "expected": [{"itemId": "d02", "qty": 1}]}
+{"id": "u003", "kind": "order", "split": "dev", "text": "角ハイボールを三杯", "expected": [{"itemId": "d05", "qty": 3}]}
+{"id": "u004", "kind": "order", "split": "test", "text": "梅酒ソーダ割りを三杯、あと生ビールを三杯お願いします", "expected": [{"itemId": "d08", "qty": 3}, {"itemId": "d01", "qty": 3}]}
+{"id": "u005", "kind": "order", "split": "dev", "text": "雑炊お願いします", "expected": [{"itemId": "m05", "qty": 1}]}
+{"id": "u006", "kind": "order", "split": "test", "text": "ハイボールを二杯、あと獺祭を二杯、それから煮凝りをひとつお願いします", "expected": [{"itemId": "d04", "qty": 2}, {"itemId": "d11", "qty": 2}, {"itemId": "s08", "qty": 1}]}
+{"id": "u007", "kind": "order", "split": "dev", "text": "皮串を四本、あと鶏ハツを一本、あと軟骨唐揚げをよっつ", "expected": [{"itemId": "y04", "qty": 4}, {"itemId": "y10", "qty": 1}, {"itemId": "f02", "qty": 4}]}
+{"id": "u008", "kind": "order", "split": "test", "text": "瓶ビールを三本と十四代と蕎麦掻きをひとつお願いします", "expected": [{"itemId": "d03", "qty": 3}, {"itemId": "d13", "qty": 1}, {"itemId": "a05", "qty": 1}]}
+{"id": "u009", "kind": "order", "split": "dev", "text": "いぶりがっこクリームチーズをみっつ、それから鶏皮ポン酢をひとつ", "expected": [{"itemId": "a04", "qty": 3}, {"itemId": "a10", "qty": 1}]}
+{"id": "u010", "kind": "order", "split": "test", "text": "鯵のなめろうをふたつ", "expected": [{"itemId": "s02", "qty": 2}]}
+{"id": "u011", "kind": "order", "split": "dev", "text": "ノンアルコールビールと久保田 千寿を四杯と揚げ出し豆腐をひとつお願いします", "expected": [{"itemId": "d19", "qty": 1}, {"itemId": "d12", "qty": 4}, {"itemId": "a12", "qty": 1}]}
+{"id": "u012", "kind": "order", "split": "test", "text": "ライムサワー", "expected": [{"itemId": "d07", "qty": 1}]}
+{"id": "u013", "kind": "order", "split": "dev", "text": "チキン南蛮お願いします", "expected": [{"itemId": "f10", "qty": 1}]}
+{"id": "u014", "kind": "order", "split": "test", "text": "蕎麦掻きをみっつと角ハイボールを二杯お願いします", "expected": [{"itemId": "a05", "qty": 3}, {"itemId": "d05", "qty": 2}]}
+{"id": "u015", "kind": "order", "split": "dev", "text": "レモンサワーを一杯、それからいか刺しをひとつ、あと肉豆腐をよっつお願いします", "expected": [{"itemId": "d06", "qty": 1}, {"itemId": "s04", "qty": 1}, {"itemId": "a14", "qty": 4}]}
+{"id": "u016", "kind": "order", "split": "test", "text": "いか刺しをひとつ、それからチキン南蛮をふたつ、それからしめ鯖をひとつお願いします", "expected": [{"itemId": "s04", "qty": 1}, {"itemId": "f10", "qty": 2}, {"itemId": "s03", "qty": 1}]}
+{"id": "u017", "kind": "order", "split": "dev", "text": "梅酒ソーダ割りを四杯お願いします", "expected": [{"itemId": "d08", "qty": 4}]}
+{"id": "u018", "kind": "order", "split": "test", "text": "手羽先お願いします", "expected": [{"itemId": "y08", "qty": 1}]}
+{"id": "u019", "kind": "order", "split": "dev", "text": "いぶりがっこクリームチーズをふたつ、あとチーズ春巻きをふたつお願いします", "expected": [{"itemId": "a04", "qty": 2}, {"itemId": "f06", "qty": 2}]}
+{"id": "u020", "kind": "order", "split": "test", "text": "生ビール大と軟骨唐揚げをみっつ、あと枝豆をみっつ", "expected": [{"itemId": "d02", "qty": 1}, {"itemId": "f02", "qty": 3}, {"itemId": "a01", "qty": 3}]}
+{"id": "u021", "kind": "order", "split": "dev", "text": "オレンジジュースを二杯、それから雑炊、それからコーラを二杯", "expected": [{"itemId": "d17", "qty": 2}, {"itemId": "m05", "qty": 1}, {"itemId": "d18", "qty": 2}]}
+{"id": "u022", "kind": "order", "split": "test", "text": "雑炊、それからレモンサワーを四杯お願いします", "expected": [{"itemId": "m05", "qty": 1}, {"itemId": "d06", "qty": 4}]}
+{"id": "u023", "kind": "order", "split": "dev", "text": "手羽先を四本お願いします", "expected": [{"itemId": "y08", "qty": 4}]}
+{"id": "u024", "kind": "order", "split": "test", "text": "黒霧島ロックを三杯、あと梅酒ロックを一杯、それから久保田 千寿", "expected": [{"itemId": "d14", "qty": 3}, {"itemId": "d09", "qty": 1}, {"itemId": "d12", "qty": 1}]}
+{"id": "u025", "kind": "order", "split": "dev", "text": "手羽先を一本お願いします", "expected": [{"itemId": "y08", "qty": 1}]}
+{"id": "u026", "kind": "order", "split": "test", "text": "芋焼酎お湯割り、あと鮭茶漬けをふたつお願いします", "expected": [{"itemId": "d15", "qty": 1}, {"itemId": "m02", "qty": 2}]}
+{"id": "u027", "kind": "order", "split": "dev", "text": "コーラを二杯、あとお新香盛り合わせをふたつお願いします", "expected": [{"itemId": "d18", "qty": 2}, {"itemId": "a13", "qty": 2}]}
+{"id": "u028", "kind": "order", "split": "test", "text": "手羽先お願いします", "expected": [{"itemId": "y08", "qty": 1}]}
+{"id": "u029", "kind": "order", "split": "dev", "text": "天ぷら盛り合わせをよっつお願いします", "expected": [{"itemId": "f07", "qty": 4}]}
+{"id": "u030", "kind": "order", "split": "test", "text": "蕎麦掻きをみっつ、あと鶏ハツを三本お願いします", "expected": [{"itemId": "a05", "qty": 3}, {"itemId": "y10", "qty": 3}]}
+{"id": "u031", "kind": "order", "split": "dev", "text": "鮭茶漬けをひとつお願いします", "expected": [{"itemId": "m02", "qty": 1}]}
+{"id": "u032", "kind": "order", "split": "test", "text": "梅酒ロックを一杯", "expected": [{"itemId": "d09", "qty": 1}]}
+{"id": "u033", "kind": "order", "split": "dev", "text": "十四代を二杯お願いします", "expected": [{"itemId": "d13", "qty": 2}]}
+{"id": "u034", "kind": "order", "split": "test", "text": "梅酒ソーダ割りを二杯、それから刺身盛り合わせ", "expected": [{"itemId": "d08", "qty": 2}, {"itemId": "s01", "qty": 1}]}
+{"id": "u035", "kind": "order", "split": "dev", "text": "いか刺しをふたつとノンアルコールビールを二杯", "expected": [{"itemId": "s04", "qty": 2}, {"itemId": "d19", "qty": 2}]}
+{"id": "u036", "kind": "order", "split": "test", "text": "ねぎまを二本と厚揚げをみっつ、それから煮凝りをみっつ", "expected": [{"itemId": "y02", "qty": 2}, {"itemId": "f08", "qty": 3}, {"itemId": "s08", "qty": 3}]}
+{"id": "u037", "kind": "order", "split": "dev", "text": "刺身盛り合わせをみっつ、あと厚揚げをふたつお願いします", "expected": [{"itemId": "s01", "qty": 3}, {"itemId": "f08", "qty": 2}]}
+{"id": "u038", "kind": "order", "split": "test", "text": "レバーを二本、あといか下足揚げ、あとざる蕎麦をひとつ", "expected": [{"itemId": "y06", "qty": 2}, {"itemId": "f05", "qty": 1}, {"itemId": "m04", "qty": 1}]}
+{"id": "u039", "kind": "order", "split": "dev", "text": "キムチ、それからシーザーサラダお願いします", "expected": [{"itemId": "a09", "qty": 1}, {"itemId": "a08", "qty": 1}]}
+{"id": "u040", "kind": "order", "split": "test", "text": "手羽先を四本、あとさんま塩焼きをひとつお願いします", "expected": [{"itemId": "y08", "qty": 4}, {"itemId": "s07", "qty": 1}]}
+{"id": "u041", "kind": "order", "split": "dev", "text": "もろきゅうをひとつ、それからいか下足揚げをふたつ", "expected": [{"itemId": "a03", "qty": 1}, {"itemId": "f05", "qty": 2}]}
+{"id": "u042", "kind": "order", "split": "test", "text": "いか刺しをひとつ、あと肉豆腐をひとつと生ビールを一杯", "expected": [{"itemId": "s04", "qty": 1}, {"itemId": "a14", "qty": 1}, {"itemId": "d01", "qty": 1}]}
+{"id": "u043", "kind": "order", "split": "dev", "text": "コーラを三杯と厚揚げをひとつお願いします", "expected": [{"itemId": "d18", "qty": 3}, {"itemId": "f08", "qty": 1}]}
+{"id": "u044", "kind": "order", "split": "test", "text": "鮭茶漬けをひとつ、それからウーロン茶を四杯と梅茶漬け", "expected": [{"itemId": "m02", "qty": 1}, {"itemId": "d16", "qty": 4}, {"itemId": "m03", "qty": 1}]}
+{"id": "u045", "kind": "order", "split": "dev", "text": "レバーといか下足揚げをふたつお願いします", "expected": [{"itemId": "y06", "qty": 1}, {"itemId": "f05", "qty": 2}]}
+{"id": "u046", "kind": "order", "split": "test", "text": "緑茶ハイを三杯", "expected": [{"itemId": "d21", "qty": 3}]}
+{"id": "u047", "kind": "order", "split": "dev", "text": "焼き鳥盛り合わせを二本お願いします", "expected": [{"itemId": "y11", "qty": 2}]}
+{"id": "u048", "kind": "order", "split": "test", "text": "芋焼酎お湯割りとさんま塩焼きをひとつ、それから若鶏の唐揚げをふたつお願いします", "expected": [{"itemId": "d15", "qty": 1}, {"itemId": "s07", "qty": 1}, {"itemId": "f01", "qty": 2}]}
+{"id": "u049", "kind": "order", "split": "dev", "text": "さんま塩焼きをみっつ、それから豚キムチをひとつ、それから鮭茶漬け", "expected": [{"itemId": "s07", "qty": 3}, {"itemId": "a11", "qty": 1}, {"itemId": "m02", "qty": 1}]}
+{"id": "u050", "kind": "order", "split": "test", "text": "砂肝を一本、あといぶりがっこクリームチーズをふたつ、それから蕎麦掻きをひとつ", "expected": [{"itemId": "y05", "qty": 1}, {"itemId": "a04", "qty": 2}, {"itemId": "a05", "qty": 1}]}
+{"id": "noise001", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise002", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise003", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise004", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise005", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise006", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise007", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise008", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise009", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise010", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise011", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise012", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise013", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise014", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise015", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise016", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise017", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise018", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise019", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise020", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise021", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise022", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise023", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise024", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise025", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise026", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise027", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise028", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise029", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise030", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise031", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise032", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise033", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise034", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise035", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise036", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise037", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise038", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise039", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise040", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise041", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise042", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise043", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise044", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise045", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise046", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise047", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise048", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise049", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise050", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise051", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise052", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise053", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise054", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise055", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise056", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise057", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise058", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise059", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise060", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise061", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise062", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise063", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise064", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise065", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise066", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise067", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise068", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise069", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise070", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise071", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise072", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise073", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise074", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise075", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise076", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise077", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise078", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise079", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise080", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise081", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise082", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise083", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise084", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise085", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise086", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise087", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise088", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise089", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise090", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise091", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise092", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise093", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise094", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise095", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise096", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise097", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise098", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise099", "kind": "noise", "split": "test", "text": "", "expected": []}
+{"id": "noise100", "kind": "noise", "split": "test", "text": "", "expected": []}

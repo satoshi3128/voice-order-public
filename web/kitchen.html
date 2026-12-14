@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>厨房｜炉端 しずく</title>
+  <link rel="stylesheet" href="kitchen.css">
+</head>
+<body>
+  <header class="k-bar">
+    <div>
+      <h1>厨房 <small>炉端 しずく</small></h1>
+      <p id="k-summary" class="k-summary">読み込み中…</p>
+    </div>
+    <div class="k-actions">
+      <span id="k-clock" class="k-clock"></span>
+      <button id="k-sound" type="button" class="k-btn" aria-pressed="false">🔕 音を鳴らす</button>
+    </div>
+  </header>
+
+  <div id="k-lock" class="k-lock" hidden>
+    <form id="k-lock-form">
+      <label>厨房の合言葉<input id="k-token" type="password" autocomplete="off"></label>
+      <button type="submit" class="k-btn">開く</button>
+    </form>
+  </div>
+
+  <p id="k-error" class="k-error" hidden></p>
+  <section id="k-calls" class="k-calls" aria-label="呼び出し"></section>
+  <main id="k-tickets" class="k-tickets" aria-label="未提供の注文"></main>
+  <p id="k-empty" class="k-empty" hidden>未提供の注文はありません</p>
+
+  <details class="k-done">
+    <summary>提供済み（30分以内）<span id="k-done-count"></span></summary>
+    <ul id="k-done-list"></ul>
+  </details>
+
+  <!-- 使用中の席。番号は、同じ席のほかのスマホが参加するためのもの（お客さんに聞かれたら伝える）。
+       番号を忘れた・スマホの電池が切れた・会計の呼び出しなしで帰った席は「開け直す」 -->
+  <details class="k-done k-seats">
+    <summary>使用中の席<span id="k-seats-count"></span></summary>
+    <ul id="k-seats-list"></ul>
+  </details>
+
+  <script type="module" src="kitchen.js"></script>
+</body>
+</html>

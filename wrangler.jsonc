@@ -1,0 +1,39 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Cloudflare Workers Builds（リポジトリをつないで push で公開）を使うときは、この名前に公開される（開発用）。
+  // 公開リポジトリは GitHub Actions で `wrangler deploy --name voice-order`（本番）に公開する（.github/workflows/deploy.yml）。
+  "name": "voice-order-dev",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // 店の伝票（注文・呼び出し）。SQLite 版の Durable Object
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "StoreDO" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["StoreDO"] }],
+  "observability": { "enabled": false },
+
+  // モード（worker/index.ts の appMode）。公開先は記事のデモ。お店に導入するときは "store" にする。
+  // DEMO_MONTHLY_HOURS：デモで作者の負担で使える月ごとの時間（日本時間の月）。書いていない月は 0 時間（お客さん自身の APIキーだけ）。
+  //   1月以降に頼まれたら、その月の値を足して公開し直す（例 "2027-01": 1）。
+  "vars": { "APP_MODE": "demo", "DEMO_MONTHLY_HOURS": "{\"2026-12\": 5}" },
+
+  // 秘密は vars に書かない（公開リポジトリで読める）。どれも任意で、無ければ短命キー発行は無効になり BYOK だけで動く。
+  //   本番・開発の Worker: npx wrangler secret put <KEY> --name <Worker 名>
+  //   ローカル: キーチェーン → scripts/with-secrets.ts → 環境変数 → `wrangler dev --env local`（.dev.vars は使わない）
+  // secrets.required を書くと、wrangler dev は環境変数からその名前だけを読み込む。一方で deploy では
+  // 「秘密が未登録の新しい Worker」を止めてしまうので、ローカル用の環境（local）にだけ書く。
+  "env": {
+    "local": {
+      "name": "voice-order-local",
+      // ローカルテスト：上限なしでキーを渡す（vars は環境ごとに書き直す必要がある）
+      "vars": { "APP_MODE": "local" },
+      "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "StoreDO" }] },
+      "secrets": {
+        "required": ["AMIVOICE_SID", "AMIVOICE_SPW", "AMIVOICE_ISSUER_KEY", "AMIVOICE_APPKEY"]
+      }
+    }
+  }
+}

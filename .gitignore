@@ -1,0 +1,16 @@
+node_modules/
+__pycache__/
+*.wav
+*.webm
+.venv/
+.env*
+!.env.example
+.dev.vars*
+out/
+rec/
+*.m4a
+*.mp3
+*.flac
+*.ogg
+public/
+.wrangler/

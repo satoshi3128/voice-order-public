@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#1c1714">
+  <title>声でオーダー｜炉端 しずく</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 入口の画面（席に入るまで）。どれか1つだけ見せる。最初は問い合わせ中 -->
+  <section id="loading-screen" class="entry guests" aria-busy="true">
+    <div class="sheet-body">
+      <p class="welcome">いらっしゃいませ</p>
+      <p class="status busy" role="status">お席を確かめています…</p>
+    </div>
+  </section>
+
+  <!-- 人数（空いている席で最初に QR を読んだスマホ） -->
+  <section id="guests-screen" class="entry guests" aria-labelledby="guests-q" hidden>
+    <div class="sheet-body">
+      <p class="welcome">いらっしゃいませ</p>
+      <p id="guests-seat" class="guests-seat"></p>
+      <h2 id="guests-q" class="question" tabindex="-1">何名様ですか？</h2>
+      <div id="guests-grid" class="guests-grid"></div>
+      <p class="note">人数に合わせて、多すぎるご注文になっていないかを確かめます。</p>
+      <p id="guests-error" class="join-error" role="alert" hidden></p>
+    </div>
+  </section>
+
+  <!-- 同じ席の2台目以降：1台目の画面に出ている4桁の番号で参加する -->
+  <section id="join-screen" class="entry guests" aria-labelledby="join-q" hidden>
+    <div class="sheet-body">
+      <p class="welcome">いらっしゃいませ</p>
+      <p id="join-seat" class="guests-seat"></p>
+      <h2 id="join-q" class="question" tabindex="-1">番号を入れてください</h2>
+      <p class="big-text">このお席は、ほかのスマホで注文が始まっています。<br>最初に読んだスマホで、上の<b>席の名前</b>を押すと 4けたの番号が出ます。</p>
+      <form id="join-form" class="join-form">
+        <input id="join-code" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="4けたの番号" placeholder="0000">
+        <button type="submit" class="primary">参加する</button>
+      </form>
+      <p id="join-error" class="join-error" role="alert"></p>
+    </div>
+  </section>
+
+  <!-- 席札の QR から開いていない・使えない QR・つながらない -->
+  <section id="noseat-screen" class="entry guests" aria-labelledby="noseat-q" hidden>
+    <div class="sheet-body">
+      <p class="welcome">いらっしゃいませ</p>
+      <h2 id="noseat-q" class="question" tabindex="-1">お席の札の QR コードを<br>読み取ってください</h2>
+      <p id="noseat-text" class="big-text">席に置いてある札の QR コードから開くと、ご注文いただけます。</p>
+      <button id="noseat-retry" type="button" class="secondary" hidden>もう一度つなぐ</button>
+      <p class="note">（デモ）<a href="print.html">席の札の一覧</a>から席を開けます。</p>
+    </div>
+  </section>
+
+  <header id="order-bar" class="bar" hidden>
+    <div class="noren" aria-hidden="true"></div>
+    <div class="bar-in">
+      <div class="bar-top">
+        <div class="shop">炉端 しずく</div>
+        <!-- 押すと、同じ席のほかのスマホの番号と人数の変更 -->
+        <button id="seat-label" type="button" class="seat" hidden></button>
+        <button id="open-settings" type="button" class="bar-btn gear" aria-label="設定"><span aria-hidden="true">⚙</span></button>
+      </div>
+      <div class="bar-actions">
+        <button id="call-staff" type="button" class="bar-btn wide"><span aria-hidden="true">🔔</span>店員を呼ぶ</button>
+        <button id="call-check" type="button" class="bar-btn wide"><span aria-hidden="true">💴</span>お会計</button>
+        <button id="open-history" type="button" class="bar-btn hist" aria-label="注文履歴と合計"><small>履歴</small><b id="hist-total">¥0</b></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="stage" hidden>
+    <!-- キー未設定の案内 -->
+    <div id="setup-banner" class="banner" hidden>
+      <p>声で注文するには AmiVoice の APIキーが必要です。キーなしでも、例・文字・メニューで試せます。</p>
+      <button id="banner-settings" type="button" class="chip-btn">設定</button>
+      <button id="banner-close" type="button" class="banner-x" aria-label="閉じる">✕</button>
+    </div>
+
+    <!-- お客さんの直前の発話 -->
+    <section id="you" class="talk you" hidden>
+      <div class="bubble customer"><span id="heard-text"></span></div>
+    </section>
+
+    <!-- 店員の返事と問いかけ -->
+    <section id="staff" class="talk" aria-live="polite">
+      <div class="who" aria-hidden="true">🏮</div>
+      <div class="bubble staff">
+        <ol id="step-dots" class="steps" aria-label="手順"><li id="dot-item" class="on">① 商品</li><li id="dot-qty">② 数</li></ol>
+        <p id="question" class="question">ご注文の商品名をどうぞ</p>
+        <p id="hint" class="hint"></p>
+        <div id="examples" class="examples"></div>
+      </div>
+    </section>
+
+    <!-- 状態（聞き取り中・エラー） -->
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <!-- 数の段（選んだ商品と数） -->
+    <section id="qty-controls" class="qty-panel" hidden aria-live="polite">
+      <p id="qty-question" class="question"></p>
+      <div id="picked" class="picked"></div>
+      <div id="qty-chips" class="qty-chips" role="group" aria-label="数（1回に5つまで）"></div>
+      <button id="qty-add" type="button" class="primary qty-cta"></button>
+      <p id="qty-warn" class="qty-warn" role="alert" hidden></p>
+      <p id="qty-note" class="note qty-note">1回に5つまで（もっと欲しいときは分けて）</p>
+    </section>
+
+    <!-- 候補 -->
+    <section id="choices-box" class="choices" hidden>
+      <p id="choices-title" class="ask"></p>
+      <div id="choices" class="cands"></div>
+    </section>
+
+    <!-- まとめて言う方式の確認 -->
+    <section id="confirm" class="card" hidden>
+      <h2 id="confirm-title">これでよろしいですか？</h2>
+      <ul id="pending" class="lines"></ul>
+      <p id="pending-note" class="note"></p>
+      <div class="actions">
+        <button id="retry" class="secondary">言い直す</button>
+        <button id="add" class="primary">カートに入れる</button>
+      </div>
+    </section>
+
+    <!-- 文字で入力 -->
+    <section id="text-panel" class="text-panel" hidden>
+      <form id="item-form" class="row">
+        <input id="item-input" type="text" list="menu-options" placeholder="商品名（通称・カテゴリ名も可）" autocomplete="off" aria-label="商品名">
+        <button type="submit" class="secondary">決定</button>
+      </form>
+      <form id="text-form" class="row" hidden>
+        <input id="text-input" type="text" placeholder="例: ハイボール3杯と唐揚げ" autocomplete="off" aria-label="注文の文">
+        <button type="submit" class="secondary">解釈</button>
+      </form>
+      <datalist id="menu-options"></datalist>
+    </section>
+  </main>
+
+  <!-- 下部：カートと操作 -->
+  <div id="dock" class="dock" hidden>
+    <!-- カートの中身はいつも出しておく（何を頼もうとしているか、いつでも見えるように） -->
+    <section id="cart-dock" class="cart-dock" aria-label="カートの中身">
+      <div class="cd-head">
+        <span class="cd-title">カート <span id="cart-count" class="cart-count">0点</span></span>
+        <b id="cart-total" class="cd-total">¥0</b>
+        <button id="cart-bar" type="button" class="cd-go" disabled>注文へ ▶</button>
+      </div>
+      <ul id="cart-mini" class="cd-list" aria-live="polite"></ul>
+    </section>
+    <div class="controls">
+      <button id="toggle-text" type="button" class="side-btn" aria-pressed="false"><span aria-hidden="true">⌨</span>文字</button>
+      <button id="mic" class="mic" aria-label="押して話す">
+        <span class="ring" aria-hidden="true"></span>
+        <span class="mic-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="38" height="38"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.59a6 6 0 0 0 5-5.91Z"/></svg></span>
+      </button>
+      <button id="open-menu" type="button" class="side-btn"><span aria-hidden="true">📖</span>メニュー</button>
+    </div>
+    <p id="mic-label" class="mic-label">押して話す</p>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- メニュー -->
+  <dialog id="menu-sheet" class="sheet" aria-labelledby="menu-title">
+    <div class="sheet-head">
+      <h2 id="menu-title">お品書き</h2>
+      <button type="button" class="icon-btn close" data-close aria-label="閉じる">✕</button>
+    </div>
+    <nav id="cat-tabs" class="cat-tabs" aria-label="カテゴリ"></nav>
+    <div id="menu" class="menu-body"></div>
+  </dialog>
+
+  <!-- カート -->
+  <dialog id="cart-sheet" class="sheet" aria-labelledby="cart-title">
+    <div class="sheet-head">
+      <h2 id="cart-title">カート</h2>
+      <button type="button" class="icon-btn close" data-close aria-label="閉じる">✕</button>
+    </div>
+    <div class="sheet-body">
+      <ul id="cart" class="lines"></ul>
+      <p id="cart-empty" class="note">まだ何も入っていません。</p>
+      <div class="total-row"><span>合計（税込）</span><b id="total">¥0</b></div>
+    </div>
+    <div class="sheet-foot">
+      <button id="order" class="primary wide" disabled>この内容で注文する</button>
+    </div>
+  </dialog>
+
+  <!-- 注文完了 -->
+  <dialog id="done-sheet" class="sheet done" aria-labelledby="done-title">
+    <div class="done-mark" aria-hidden="true">✓</div>
+    <p class="yorokonde" aria-hidden="true">よろこんでー！！！</p>
+    <h2 id="done-title">ご注文を承りました</h2>
+    <p id="done-note" class="note">厨房に届きました。できあがり次第お持ちします。</p>
+    <ul id="done-lines" class="summary"></ul>
+    <div class="sheet-foot">
+      <button type="button" class="primary wide" data-close>続けて注文する</button>
+    </div>
+  </dialog>
+
+  <!-- 注文履歴 -->
+  <dialog id="history-sheet" class="sheet" aria-labelledby="history-title">
+    <div class="sheet-head">
+      <h2 id="history-title">注文履歴</h2>
+      <button type="button" class="icon-btn close" data-close aria-label="閉じる">✕</button>
+    </div>
+    <div class="sheet-body">
+      <ul id="orders" class="history"></ul>
+      <p id="orders-empty" class="note">まだ注文はありません。</p>
+      <div class="total-row"><span>これまでの合計（税込）</span><b id="orders-total">¥0</b></div>
+    </div>
+  </dialog>
+
+  <!-- 店員を呼ぶ・お会計の確認（押し間違いで呼ばないように一度だけ聞く） -->
+  <dialog id="call-sheet" class="sheet" aria-labelledby="call-title">
+    <div class="sheet-head">
+      <h2 id="call-title"></h2>
+    </div>
+    <div class="sheet-body">
+      <p id="call-text" class="big-text"></p>
+      <!-- 店員を呼ぶときだけ：用件（なくても呼べる）。短い用件はボタン、それ以外は声。送る前にここで確かめて直せる -->
+      <div id="call-note-box" class="call-note-box" hidden>
+        <p class="call-note-lead">ご用件（なくても呼べます）</p>
+        <div id="call-presets" class="call-presets" role="group" aria-label="よくある用件"></div>
+        <div class="call-note-row">
+          <input id="call-note" type="text" maxlength="60" placeholder="例：お水を3つお願いします" aria-label="用件（60文字まで）" autocomplete="off">
+          <button id="call-mic" type="button" class="call-mic" aria-label="用件を話す">🎤</button>
+        </div>
+        <p id="call-status" class="call-status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="sheet-foot actions">
+      <button type="button" class="secondary" data-close>やめる</button>
+      <button id="call-ok" type="button" class="primary"></button>
+    </div>
+  </dialog>
+
+  <!-- 多めの注文の確認 -->
+  <dialog id="heavy-sheet" class="sheet" aria-labelledby="heavy-title">
+    <div class="sheet-head">
+      <h2 id="heavy-title">ご注文の確認</h2>
+    </div>
+    <div class="sheet-body">
+      <p id="heavy-text" class="big-text"></p>
+    </div>
+    <div class="sheet-foot actions">
+      <button id="heavy-back" type="button" class="secondary">見直す</button>
+      <button id="heavy-ok" type="button" class="primary">このまま注文する</button>
+    </div>
+  </dialog>
+
+  <!-- お席：同じ席のほかのスマホの番号と、人数の変更（見出しの席名を押すと開く） -->
+  <dialog id="seat-sheet" class="sheet" aria-labelledby="seat-title">
+    <div class="sheet-head">
+      <h2 id="seat-title"></h2>
+      <button type="button" class="icon-btn close" data-close aria-label="閉じる">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="code-box">同じ席のほかのスマホで注文するときの番号<b id="seat-code"></b></p>
+      <h3 class="seat-sub">人数（いま <span id="seat-guests-now"></span>名）</h3>
+      <div id="seat-guests-grid" class="guests-grid"></div>
+      <p class="note">席に人が増えたとき・帰ったときに変えてください。</p>
+      <p id="seat-error" class="join-error" role="alert" hidden></p>
+    </div>
+  </dialog>
+
+  <!-- 設定 -->
+  <dialog id="settings" class="sheet">
+    <form method="dialog" id="settings-form">
+      <div class="sheet-head">
+        <h2>設定</h2>
+        <button value="cancel" class="icon-btn close" aria-label="閉じる">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div id="key-section">
+          <p id="local-note" class="note" hidden>ローカルテスト：キーは要りません（サーバーが渡します）。</p>
+          <fieldset id="key-choice">
+            <legend>APIキーの使い方</legend>
+            <label><input type="radio" name="mode" value="server" checked> デモの枠を使う（回数に上限があります）</label>
+            <label><input type="radio" name="mode" value="byok"> 自分の AmiVoice APIキーを使う</label>
+          </fieldset>
+          <div id="byok-fields" hidden>
+            <label>AmiVoice APIキー<input id="byok-key" type="password" autocomplete="off" spellcheck="false"></label>
+            <p class="note">キーは <a href="https://acp.amivoice.com/" target="_blank" rel="noopener">AmiVoice Cloud Platform</a> のマイページで確認できます。</p>
+          </div>
+          <div id="server-fields" hidden>
+            <p id="server-state" class="note"></p>
+          </div>
+        </div>
+        <label class="check"><input id="remember" type="checkbox"> この端末に保存する（共用端末ではオフに）</label>
+        <fieldset>
+          <legend>話し方</legend>
+          <label><input type="radio" name="input" value="step"> 1品ずつ（商品名を言い、数はボタン）</label>
+          <label><input type="radio" name="input" value="batch" checked> まとめて言う（「生ビール2つと枝豆」）<small>おすすめ</small></label>
+        </fieldset>
+        <label class="check"><input id="profile-words" type="checkbox" checked> メニューの商品名を AmiVoice に登録して送る（profileWords）</label>
+        <details class="alt">
+          <summary>開発者向け：音声ファイルで試す</summary>
+          <label class="file"><input id="file-input" type="file" accept="audio/*"></label>
+        </details>
+        <p class="note privacy">音声は、この端末から AmiVoice（ログを残さない窓口）へ直接送られます。このサイトのサーバーには送られません。</p>
+      </div>
+      <div class="sheet-foot actions">
+        <button value="cancel" class="secondary">閉じる</button>
+        <button id="save-settings" value="save" class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

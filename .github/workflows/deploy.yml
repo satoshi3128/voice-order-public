@@ -1,0 +1,68 @@
+# テストして、通れば Cloudflare に公開する。
+# 公開（deploy ジョブ）は、リポジトリ変数 DEPLOY_PRODUCTION を "true" にしたリポジトリ（記事からリンクする公開リポジトリ）でだけ動く。
+# DEPLOY_PRODUCTION を設定していないリポジトリ（フォークなど）では、テストだけが動く。
+#
+# 公開リポジトリで一度だけ設定するもの（Settings → Secrets and variables → Actions）:
+#   Secrets:   CLOUDFLARE_API_TOKEN（Workers を編集できる権限）、CLOUDFLARE_ACCOUNT_ID
+#   Variables: DEPLOY_PRODUCTION = true
+# AmiVoice のキーは GitHub には置かない。Worker 側に一度だけ登録する:
+#   npx wrangler secret put AMIVOICE_ISSUER_KEY --name voice-order   （「APIキー発行機能」つきの APIキー。sid/spw のあるアカウントなら AMIVOICE_SID・AMIVOICE_SPW でも可）
+#   無ければデモの枠は使えず、読者自身のキーだけになる
+# モード（APP_MODE）とデモの月の時間（DEMO_MONTHLY_HOURS）は wrangler.jsonc の vars
+name: test-and-deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm test
+      - name: Python のテスト（ffmpeg・numpy・scipy を使う）
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python -m pip install --quiet numpy scipy
+          python -m unittest discover -s eval -v
+      - run: npm run build
+
+  deploy:
+    needs: test
+    if: vars.DEPLOY_PRODUCTION == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Cloudflare に公開（本番の Worker 名で）
+        run: npx wrangler deploy --env="" --name voice-order
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
