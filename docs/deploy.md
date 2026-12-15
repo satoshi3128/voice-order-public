@@ -40,4 +40,5 @@
 
 ## 注意
 - `wrangler.jsonc` の `secrets.required` は `env.local`（`npm run dev`）にだけ書いてある。トップレベルに書くと、秘密が未登録の新しい Worker への deploy を wrangler が止めるため。
+- デモの上限は渡した回数で数えた見積もりで、費用の上限の保証ではない。12秒で止めているのはブラウザの録音だけで、渡したキーを直接使えば長い音声も送れる。公開中のデモは発行用のキーを登録していない（読者は自分の APIキーで声を試す）。
 - 使い捨てキーの発行は、sid/spw や発行用のキーが間違っていても成功する（キーが返る）。間違いは認識のときに `received illegal service authorization` として分かる。`npm run smoke:issue -- rec/u001.webm` で発行から認識まで確かめる（`docs/secrets.md`）。

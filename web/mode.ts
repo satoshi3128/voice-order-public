@@ -21,7 +21,7 @@ export async function fetchHealth(): Promise<Health | undefined> {
 
 const LABEL: Record<AppMode, string> = {
   store: "",
-  demo: "記事のデモ（架空の店です。注文しても料理は届きません）",
+  demo: "記事のデモ：架空の店です。厨房の画面は誰でも見られます",
   local: "ローカルテスト",
 };
 

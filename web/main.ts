@@ -195,6 +195,10 @@ function closeSheet(id: string): void {
 let pending: Pending | null = null; // まとめて言う の確認画面
 let cart: CartLine[] = [];
 let serverTickets: Ticket[] = [];
+/** 注文を送っている間は true。送信中にカートを触っても［注文する］を押せるように戻さない（二重注文の防止） */
+let ordering = false;
+/** 呼び出しを送っている間は true（［呼ぶ］の連打で2回呼ばない） */
+let calling = false;
 
 // ---------------------------------------------------------------- 席（席札の QR の ?t=<鍵>。席番号は URL に出さない）
 // いたずら対策（worker/store.ts）：会計済みの席で最初に QR を読んだスマホが人数を選んで「席の利用」を始める。
@@ -631,11 +635,11 @@ function handleUtterance(shown: string, written: string, spoken = ""): void {
   // 数の段はボタンだけ（マイクを隠している）。録音中に数の段へ移った場合の声は捨てる
   if (step === "qty") return;
   showHeard(shown);
-  // 「オーダー」で注文を通す（厨房に通すときの言い方。画面では説明しない）
+  // 「オーダー」でカートを開く（厨房に通すときの言い方。画面では説明しない）。声だけでは送らず、注文ボタンを押してもらう
   if (isOrderWord(written, spoken)) {
     setStatus("");
     if (!activeCart(cart).length) renderStep("カートがまだ空です。先に商品をどうぞ。");
-    else void placeOrder();
+    else openSheet("cart-sheet");
     return;
   }
   if (settings.input === "batch") {
@@ -807,7 +811,7 @@ function renderCart(bump = false): void {
   $("total").textContent = yen(total);
   $("cart-total").textContent = yen(total);
   $("cart-count").textContent = `${count}点`;
-  ($("order") as HTMLButtonElement).disabled = active.length === 0;
+  ($("order") as HTMLButtonElement).disabled = ordering || active.length === 0;
   ($("cart-bar") as HTMLButtonElement).disabled = active.length === 0;
   // 下の欄にカートの中身をいつも並べる。新しく入れたものが最後に来るので、そこまで送る
   const mini = $("cart-mini");
@@ -840,6 +844,7 @@ async function postJson(path: string, body: unknown, signal?: AbortSignal): Prom
 }
 
 async function placeOrder(confirmedHeavy = false): Promise<void> {
+  if (ordering) return;
   const active = activeCart(cart);
   if (!active.length) return;
   if (!sid || !guests) {
@@ -859,12 +864,14 @@ async function placeOrder(confirmedHeavy = false): Promise<void> {
     return;
   }
   const btn = $("order") as HTMLButtonElement;
+  ordering = true;
   btn.disabled = true;
   btn.textContent = "送信しています…";
   try {
     const r = await postJson("/api/orders", { sid, lines });
     if (r.status === 403) {
       // 会計済み・開け直しで席の利用が終わっていた
+      ordering = false;
       btn.disabled = false;
       btn.textContent = "この内容で注文する";
       void refreshTickets();
@@ -872,11 +879,13 @@ async function placeOrder(confirmedHeavy = false): Promise<void> {
     }
     if (r.status !== 201) throw new Error(`HTTP ${r.status}`);
   } catch {
+    ordering = false;
     btn.disabled = false;
     btn.textContent = "この内容で注文する";
     toast("送信できませんでした。電波を確かめて、もう一度押してください。");
     return;
   }
+  ordering = false;
   btn.textContent = "この内容で注文する";
   cheer();
   $("done-lines").replaceChildren(
@@ -971,6 +980,7 @@ function askCall(kind: "call" | "check"): void {
   $("call-ok").textContent = kind === "call" ? "呼ぶ" : "お願いする";
   // 店員を呼ぶときだけ用件を付けられる（2階の座敷など、呼んでも何の用か伝わりにくい席のため）
   $("call-note-box").hidden = kind !== "call";
+  $("call-note-demo").hidden = appMode() !== "demo";
   ($("call-note") as HTMLInputElement).value = "";
   $("call-status").textContent = "";
   noteFailed = false;
@@ -988,6 +998,15 @@ function addNote(text: string): void {
   el.value = (cur ? `${cur}、${text}` : text).slice(0, 60);
 }
 async function callStaff(kind: "call" | "check"): Promise<void> {
+  if (calling) return;
+  calling = true;
+  try {
+    await callStaffOnce(kind);
+  } finally {
+    calling = false;
+  }
+}
+async function callStaffOnce(kind: "call" | "check"): Promise<void> {
   // 話し終えて自動で止まった直後は、まだ AmiVoice の返事を待っている。用件が欄に入るまで待ってから送る
   const ok = $("call-ok") as HTMLButtonElement;
   ok.disabled = true;
@@ -1120,7 +1139,12 @@ async function recognizeAndShow(audio: Blob): Promise<void> {
       // AmiVoice の失敗（英語の文）はお客さんに見せず、日本語にする。元の文は開発者向けにコンソールへ
       console.warn("AmiVoice:", e.code, e.message);
       setStatus(friendlyError(e.message), "error");
-    } else setStatus(e instanceof Error ? e.message : String(e), "error");
+    } else if (e instanceof RecognizeError) setStatus(e.message, "error");
+    else {
+      // 通信の失敗・時間切れ（英語の文）はお客さんに見せない
+      console.warn("recognize:", e);
+      setStatus("通信できませんでした。もう一度どうぞ。", "error");
+    }
   } finally {
     mic.classList.remove("busy");
     micLabel("押して話す");
@@ -1262,7 +1286,7 @@ async function refreshServerState(): Promise<void> {
   const left = health?.demoLeft ?? 0;
   $("server-state").textContent = health?.keyIssuing
     ? `作者の負担で試せます（今月の残り 約${left}回）。回数を超えたら、ご自分の APIキーを入れてください。`
-    : "デモで使える回数を超えました（または今月の枠がありません）。ご自分の APIキーを入れてください。";
+    : "いまはデモの枠を使えません。ご自分の APIキーを入れてください。";
   syncModeFields();
 }
 const checkedValue = (name: string) => (document.querySelector(`input[name="${name}"]:checked`) as HTMLInputElement).value;

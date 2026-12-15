@@ -24,7 +24,8 @@ export async function recognize(audio: Blob, key: string, opts: { engine?: strin
     fd.append("u", key);
     fd.append("d", d);
     fd.append("a", audio, `voice.${ext}`); // a は最後
-    const res = await fetch(recognizeUrl(true), { method: "POST", body: fd });
+    // AmiVoice が返事をしないとき、マイクと［呼ぶ］が「聞き取り中」のまま止まらないよう時間を切る
+    const res = await fetch(recognizeUrl(true), { method: "POST", body: fd, signal: AbortSignal.timeout(20_000) });
     if (!res.ok) throw new RecognizeError(`HTTP ${res.status}`, "http");
     const s = summarize((await res.json()) as AmiResponse);
     if (s.ok) return { written: s.written, spoken: s.spoken, text: s.text };
@@ -124,7 +125,7 @@ export class KeySource {
       return s.byokKey;
     }
     if (!s.fresh && this.cached && Date.now() < this.cached.until) return this.cached.key;
-    const res = await fetch("/api/key", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(s.sid ? { sid: s.sid } : {}) });
+    const res = await fetch("/api/key", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(s.sid ? { sid: s.sid } : {}), signal: AbortSignal.timeout(10_000) });
     if (res.status === 429) throw new RecognizeError("デモで使える回数を超えました。ご自分の AmiVoice APIキーを入れると続けられます", "limit");
     if (res.status === 403) throw new RecognizeError("席の情報を確かめています。もう一度お試しください", "nosession");
     if (res.status === 503) throw new RecognizeError("このサーバーではキー発行が無効です", "disabled");
