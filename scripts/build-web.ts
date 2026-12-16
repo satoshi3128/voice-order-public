@@ -8,6 +8,8 @@ import { renderPrintPage } from "../web/print.ts";
 const watch = process.argv.includes("--watch");
 mkdirSync("public", { recursive: true });
 for (const f of ["index.html", "style.css", "kitchen.html", "kitchen.css"]) copyFileSync(`web/${f}`, `public/${f}`);
+// ファビコン（web/icons/ の元画像から作ったもの）。サイトの直下に置く
+for (const f of readdirSync("web/icons")) copyFileSync(`web/icons/${f}`, `public/${f}`);
 // 印刷用の A4 メニュー（表：お品書き、裏：声で注文するコツ）
 const menu = JSON.parse(readFileSync("data/menu.json", "utf-8")) as MenuItem[];
 const store = JSON.parse(readFileSync("data/store.json", "utf-8")) as { name: string; seats: { id: string; label: string }[] };

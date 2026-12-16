@@ -94,6 +94,9 @@ export function renderPrintPage(menu: MenuItem[], seats: SeatInfo[] = [], shop =
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(shop)} お品書き（印刷用）</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   @page { size: A4; margin: 0; }
   :root { --ink: #2a2522; --muted: #6f655c; --line: #d9cfc2; --accent: #b3261e; --paper: #fffdf8; }
